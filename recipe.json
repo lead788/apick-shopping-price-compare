@@ -1,0 +1,67 @@
+{
+  "id": "apick-shopping-price-compare",
+  "bin": "shopping-price-compare",
+  "title": "쇼핑 최저가 비교표",
+  "description": "상품 키워드의 쇼핑 검색 결과로 판매처·가격을 모아 최저가 순으로 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/google_shopping_search",
+      "params": {
+        "keyword": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상품",
+      "path": [
+        "title",
+        "name"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "판매처",
+      "path": [
+        "store",
+        "seller",
+        "source"
+      ]
+    },
+    {
+      "name": "가격",
+      "path": [
+        "price"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "링크",
+      "path": [
+        "link",
+        "url"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "results",
+      "items",
+      "products"
+    ]
+  },
+  "summary": [
+    {
+      "type": "min",
+      "col": "가격",
+      "title": "최저가(원)"
+    }
+  ]
+}

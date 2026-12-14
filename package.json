@@ -1,0 +1,25 @@
+{
+  "name": "apick-shopping-price-compare",
+  "version": "1.0.0",
+  "description": "쇼핑 최저가 비교표 — 상품 키워드의 쇼핑 검색 결과로 판매처·가격을 모아 최저가 순으로 정리합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "shopping-price-compare": "bin/shopping-price-compare.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/shopping-price-compare.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "shopping",
+    "price"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

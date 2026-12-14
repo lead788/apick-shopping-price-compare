@@ -1,0 +1,55 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "무선 이어폰"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/google_shopping_search": {
+      "results": [
+        {
+          "title": "예시 무선 이어폰",
+          "store": "예시몰",
+          "price": 39900,
+          "link": "https://shop.example.com/1"
+        },
+        {
+          "title": "예시 무선 이어폰 PRO",
+          "store": "다른몰",
+          "price": 59000,
+          "link": "https://shop2.example.com/1"
+        }
+      ],
+      "cost": 25
+    }
+  },
+  "expect": {
+    "상품": "예시 무선 이어폰",
+    "가격": "39,900"
+  },
+  "expectedRows": [
+    {
+      "입력값": "무선 이어폰",
+      "상품": "예시 무선 이어폰",
+      "판매처": "예시몰",
+      "가격": "39,900",
+      "링크": "https://shop.example.com/1",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "무선 이어폰",
+      "상품": "예시 무선 이어폰 PRO",
+      "판매처": "다른몰",
+      "가격": "59,000",
+      "링크": "https://shop2.example.com/1",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/google_shopping_search"
+  ],
+  "expectedFirstParams": {
+    "keyword": "무선 이어폰"
+  }
+}
